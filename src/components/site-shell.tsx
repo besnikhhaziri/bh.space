@@ -1,7 +1,48 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, Command, Volume2, VolumeX } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+
+function useScrollProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return progress;
+}
+
+function useLocalTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const tick = () => setTime(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
+function useKonami(play: () => void) {
+  const [unlocked, setUnlocked] = useState(false);
+  useEffect(() => {
+    const secret = "orbit";
+    let buffer = "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.length !== 1) return;
+      buffer = (buffer + e.key.toLowerCase()).slice(-secret.length);
+      if (buffer === secret) { setUnlocked(true); play(); setTimeout(() => setUnlocked(false), 4200); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [play]);
+  return unlocked;
+}
 
 export const navigation = [ { to: "/", label: "Home", number: "01" }, { to: "/blog", label: "Blog", number: "02" }, { to: "/about", label: "About me", number: "03" }, { to: "/projects", label: "Projects", number: "04" }, { to: "/contact", label: "Contact", number: "05" } ] as const;
 
