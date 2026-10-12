@@ -1,0 +1,7 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { SiteShell, PageHeading } from "@/components/site-shell";
+import { pageHead } from "@/lib/content";
+import desk from "@/assets/pixel-desk.jpg";
+export const Route = createFileRoute("/about")({ head: () => pageHead("About me", "Meet Besnik Haziri. A curious maker with a love for the web and the little details."), component: About });
+function About() { return <SiteShell><PageHeading number="03" title="The person behind the pixels" subtitle="Hey again. I’m Besnik — nice to meet you." /><div className="about-grid"><div className="prose"><p>This is my little space to make things, write things, and follow whatever catches my curiosity.</p><p>I’m drawn to websites that have a personality. The kind that feel like someone’s room rather than a showroom. A little playful, a little unexpected, and full of small details.</p><p>Here you’ll find experiments, notes, and work in progress. Not everything is finished. That’s part of the fun.</p><div className="interests"><span>the web</span><span>design details</span><span>side quests</span><span>making things</span></div><h2>Let’s cross paths.</h2><Link to="/contact" className="text-link">Say hello <ArrowUpRight size={15} /></Link></div><img className="about-image" src={desk} width={1200} height={800} alt="A pixel-art desk with a mint-screen retro computer and a small plant" loading="lazy" /></div></SiteShell>; }
