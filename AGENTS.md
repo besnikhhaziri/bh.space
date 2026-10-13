@@ -10,5 +10,9 @@
 <!-- LOVABLE:END -->
 
 - Use a shared SiteShell for the five public pages and route-specific head metadata so navigation and identity remain consistent.
-- Keep editorial sample content in a browser-safe content module; no persistence or contact delivery is implied.
+- Keep editorial sample content in a browser-safe content module; no persistence is implied; the contact form validates and opens a mailto draft until managed email sending is configured.
 - Render the original animated ASCII planet with a browser canvas and respect reduced motion so the artwork works safely with SSR.
+
+- Keep project descriptions in a browser-safe shared module and use project detail routes for clickable entries, so every project has a real destination.
+- Use the same local planet SVG for the header identity and favicon so branding stays consistent.
+- Synthesize optional mechanical clicks in the shared shell after a user gesture, with a visible mute control.

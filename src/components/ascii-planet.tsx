@@ -16,14 +16,15 @@ export function AsciiPlanet() {
         ctx.clearRect(0, 0, 600, 440);
         ctx.font = "9px 'Space Mono', monospace";
         ctx.textAlign = "center";
-        const angle = reduced ? .7 : time * .00012;
+        const angle = reduced ? .7 : time * .00045;
         const points: { x: number; y: number; z: number; char: string }[] = [];
         for (let lat = -.5 * Math.PI; lat < Math.PI / 2; lat += .067) {
           for (let lon = 0; lon < Math.PI * 2; lon += .075) {
             const x = 115 * Math.cos(lat) * Math.cos(lon + angle);
             const z = 115 * Math.cos(lat) * Math.sin(lon + angle);
             const y = 115 * Math.sin(lat);
-            if (z > -12) points.push({ x, y, z, char: z > 80 ? "@" : z > 45 ? "%" : z > 12 ? "+" : "." });
+            const surface = Math.sin(lon * 5 + lat * 7) + Math.cos(lon * 3 - lat * 5);
+            if (z > -12) points.push({ x, y, z, char: surface > .6 ? "@" : surface > 0 ? "%" : surface > -.8 ? "+" : "." });
           }
         }
         for (let radius = 155; radius < 225; radius += 5) {

@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Besnik Haziri — A little corner of the internet" },
+      { title: "Besnik Haziri — bh.space" },
       { name: "description", content: "Notes, projects, and little experiments by Besnik Haziri." },
       { name: "author", content: "Besnik Haziri" },
       { property: "og:title", content: "Besnik Haziri" },
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

@@ -1,7 +1,2 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import { SiteShell, PageHeading } from "@/components/site-shell";
-import { pageHead } from "@/lib/content";
-import desk from "@/assets/pixel-desk.jpg";
-export const Route = createFileRoute("/projects")({ head: () => pageHead("Projects", "Small experiments and things made for the web by Besnik Haziri."), component: Projects });
-function Projects() { return <SiteShell><PageHeading number="04" title="Side quests" subtitle="A collection of things made out of curiosity. Always a work in progress." /><div className="project-grid"><article className="project"><div className="project-preview">bh.space<span>YOUR OWN LITTLE ORBIT</span></div><div className="project-body"><div className="eyebrow"><span className="status-dot" /> LIVE / PERSONAL WEBSITE</div><h2>My personal space</h2><p>A home for notes and experiments. A little game-menu nostalgia, an ASCII planet, and a whole lot of personality.</p><Link to="/" className="text-link">Explore the site <ArrowUpRight size={15} /></Link></div></article><article className="project"><img src={desk} alt="Retro pixel-art computer setup" width={1200} height={800} loading="lazy" /><div className="project-body"><div className="eyebrow">SKETCHBOOK / IN PROGRESS</div><h2>The next little thing</h2><p>An open slot for the next idea that won’t leave my head. Some experiments need time to find their shape.</p><span className="text-link">Still tinkering <span className="text-primary">✳</span></span></div></article></div></SiteShell>; }
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+export const Route = createFileRoute("/projects")({ component: Outlet });

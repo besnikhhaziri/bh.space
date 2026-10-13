@@ -1,0 +1,4 @@
+export const projects = [
+  { slug: "bh-space", title: "bh.space", kind: "Personal website", number: "01", description: "The website you’re on right now. My writing, my projects, my own place on the web.", paragraphs: ["I wanted a website that felt personal — not another profile in a feed.", "This site brings together a blog, a project shelf, and a rotating ASCII planet. It’s still changing as I figure out what belongs here."], destination: "/" },
+  { slug: "ascii-orbit", title: "ASCII orbit", kind: "Visual experiment", number: "02", description: "A ringed planet made entirely from characters. No photograph, just points, light, and motion.", paragraphs: ["The planet is drawn one character at a time. A patterned surface makes its rotation visible, while rings pass in front of and behind it.", "This is the artwork used on the home page, separated out so you can take a closer look."], destination: null },
+] as const;
