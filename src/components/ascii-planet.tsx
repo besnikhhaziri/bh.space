@@ -7,7 +7,8 @@ export function AsciiPlanet() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const color = getComputedStyle(canvas).color;
+    let color = getComputedStyle(canvas).color;
+    const updateColor = () => { color = getComputedStyle(canvas).color; if (reduced) draw(performance.now()); };
     let frame = 0;
     let last = 0;
     const draw = (time: number) => {
@@ -52,7 +53,8 @@ export function AsciiPlanet() {
       if (!reduced) frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    window.addEventListener("bh-theme-change", updateColor);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("bh-theme-change", updateColor); };
   }, []);
   return <canvas ref={ref} width={600} height={440} className="ascii-planet text-planet" role="img" aria-label="An animated ringed planet drawn in ASCII characters" />;
 }
