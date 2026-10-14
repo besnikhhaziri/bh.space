@@ -15,4 +15,5 @@
 
 - Keep project descriptions in a browser-safe shared module and use project detail routes for clickable entries, so every project has a real destination.
 - Use the same local planet SVG for the header identity and favicon so branding stays consistent.
-- Synthesize optional mechanical clicks in the shared shell after a user gesture, with a visible mute control.
+- Keep interactions silent and manage the persistent light/dark display preference in SiteShell; theme changes notify canvas artwork so its colors stay synchronized.
+- Use project artwork cards and a reusable illustrated post-list variant; keep the compact post list on the home page for scannability.
