@@ -44,18 +44,18 @@
   --button-shadow: 0 4px 0 oklch(.08 .004 285), inset 0 1px 0 oklch(.4 .015 285 / .2);
 }
 :root[data-theme="light"] {
-  --background: oklch(.98 .003 285);
-  --foreground: oklch(.25 .025 285);
+  --background: oklch(.995 0 0);
+  --foreground: oklch(.22 .012 285);
   --card: oklch(1 0 0);
-  --primary: oklch(.48 .18 295);
-  --secondary: oklch(.94 .01 285);
-  --accent: oklch(.91 .035 295);
-  --muted-foreground: oklch(.48 .025 285);
-  --border: oklch(.84 .015 285);
+  --primary: oklch(.47 .17 295);
+  --secondary: oklch(.965 .005 285);
+  --accent: oklch(.94 .025 295);
+  --muted-foreground: oklch(.43 .015 285);
+  --border: oklch(.88 .008 285);
   --planet: oklch(.48 .14 295);
   --mint: oklch(.45 .1 160);
   --warm: oklch(.5 .1 48);
-  --button-shadow: 0 4px 0 oklch(.82 .015 285), inset 0 1px 0 oklch(1 0 0 / .6);
+  --button-shadow: 0 3px 0 oklch(.88 .008 285), inset 0 1px 0 oklch(1 0 0);
   color-scheme: light;
 }
 :root:not([data-theme="light"]) { color-scheme: dark; }
@@ -202,6 +202,13 @@
 .eyebrow, .planet-caption { letter-spacing: 0; }
 .wordmark { gap: 5px; }
 .wordmark img { margin-right: 8px; }
+.brand-star { flex-shrink: 0; margin-right: 12px; }
+.header-controls { display: flex; align-items: center; gap: 4px; margin-left: 16px; }
+:root[data-theme="light"] .game-button { background: var(--card); color: var(--foreground); }
+:root[data-theme="light"] .game-button:hover { background: var(--accent); }
+:root[data-theme="light"] .post-row h3 { color: var(--foreground); }
+:root[data-theme="light"] .post-row:hover h3 { color: var(--primary); }
+@media (max-width: 640px) { .header-controls { margin-left: 8px; gap: 2px; } .header-controls > button { width: 30px; height: 30px; } .brand-star { width: 25px; height: 25px; margin-right: 8px; } }
 .header-nav { gap: 18px; }
 .header-nav a { position: relative; display: flex; align-items: center; gap: 7px; padding: 10px 0; transition: color .18s, transform .18s; }
 .header-nav a::after { content: ""; position: absolute; height: 2px; background: var(--primary); bottom: 0; left: 0; width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .2s; }

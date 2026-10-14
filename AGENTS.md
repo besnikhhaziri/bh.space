@@ -14,6 +14,7 @@
 - Render the original animated ASCII planet with a browser canvas and respect reduced motion so the artwork works safely with SSR.
 
 - Keep project descriptions in a browser-safe shared module and use project detail routes for clickable entries, so every project has a real destination.
-- Use the same local planet SVG for the header identity and favicon so branding stays consistent.
-- Keep interactions silent and manage the persistent light/dark display preference in SiteShell; theme changes notify canvas artwork so its colors stay synchronized.
+- Use the same eight-ray star geometry for the header identity and favicon; keep the ASCII planet as artwork rather than the brand mark.
+- Keep click interactions silent and manage the persistent light/dark display preference in SiteShell; theme changes notify canvas artwork so its colors stay synchronized.
+- Keep opt-in ambient music in a browser-safe shared audio hook so playback survives page navigation and never starts without a user gesture.
 - Use project artwork cards and a reusable illustrated post-list variant; keep the compact post list on the home page for scannability.
