@@ -1,7 +1,7 @@
 # Roadmap
-- [ ] Restore lavender palette and original ASCII planet identity.
-- [ ] Match project cards and illustrated blog rows to the supplied examples.
-- [ ] Remove click sounds and verify light/dark mode across navigation.
+- [x] Restore lavender palette and original ASCII planet identity.
+- [x] Match project cards and illustrated blog rows to the supplied examples.
+- [x] Remove click sounds and verify light/dark mode across navigation.
 - [x] Build an original game-inspired Home, Blog, About me, Projects, and Contact experience.
 - [x] Verify navigation, article reading, interaction states, and layout.
 - [x] Replace the browser icon and site mark with a planet logo.

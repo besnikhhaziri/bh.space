@@ -14,13 +14,13 @@ export function SiteShell({ children, home = false }: { children: ReactNode; hom
     try { saved = localStorage.getItem("bh-space-theme"); } catch { /* Display preferences are optional. */ }
     const initial = saved === "light" || saved === "dark" ? saved : "dark";
     setTheme(initial);
-    document.documentElement.dataset.theme = initial;
+    document.documentElement.dataset["theme"] = initial;
     window.dispatchEvent(new Event("bh-theme-change"));
   }, []);
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset["theme"] = next;
     try { localStorage.setItem("bh-space-theme", next); } catch { /* Display preferences are optional. */ }
     window.dispatchEvent(new Event("bh-theme-change"));
   };
