@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Replace header branding with the reference star and update the favicon.
+- [ ] Refine light mode and verify its controls and text contrast.
+- [ ] Add and verify opt-in music alongside the theme control.
 - [x] Restore lavender palette and original ASCII planet identity.
 - [x] Match project cards and illustrated blog rows to the supplied examples.
 - [x] Remove click sounds and verify light/dark mode across navigation.
