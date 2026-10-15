@@ -48,20 +48,20 @@
   --button-shadow: 0 4px 0 oklch(.08 .004 285), inset 0 1px 0 oklch(.4 .015 285 / .2);
 }
 :root[data-theme="light"] {
-  --background: oklch(1 0 0);
-  --foreground: oklch(.25 .008 285);
+  --background: oklch(.955 .018 305);
+  --foreground: oklch(.294 .044 304);
   --card: oklch(1 0 0);
-  --primary: oklch(.5 .16 295);
-  --secondary: oklch(.965 .008 295);
-  --accent: oklch(.93 .035 295);
-  --muted-foreground: oklch(.46 .01 285);
-  --border: oklch(.89 .008 285);
-  --planet: oklch(.5 .16 295);
-  --artwork: oklch(.19 .012 285);
-  --artwork-foreground: oklch(.8 .12 295);
+  --primary: oklch(.52 .135 302);
+  --secondary: oklch(.93 .032 305);
+  --accent: oklch(.85 .06 305);
+  --muted-foreground: oklch(.46 .045 304);
+  --border: oklch(.83 .04 305);
+  --planet: oklch(.52 .135 302);
+  --artwork: oklch(.89 .048 305);
+  --artwork-foreground: oklch(.48 .13 302);
   --mint: oklch(.45 .1 160);
   --warm: oklch(.5 .1 48);
-  --button-shadow: 0 3px 0 oklch(.88 .008 285), inset 0 1px 0 oklch(1 0 0);
+  --button-shadow: 0 4px 0 oklch(.78 .06 305), inset 0 1px 0 oklch(1 0 0);
   color-scheme: light;
 }
 :root:not([data-theme="light"]) { color-scheme: dark; }
@@ -210,11 +210,13 @@
 .wordmark img { margin-right: 8px; }
 .brand-star { flex-shrink: 0; margin-right: 12px; }
 .header-controls { display: flex; align-items: center; gap: 4px; margin-left: 16px; }
-:root[data-theme="light"] .game-button { background: var(--card); color: var(--foreground); }
+:root[data-theme="light"] .game-button { background: var(--secondary); color: var(--foreground); }
 :root[data-theme="light"] .game-button:hover { background: var(--accent); }
 :root[data-theme="light"] .filter-bar button[aria-pressed="true"] { background: var(--accent); color: var(--primary); box-shadow: inset 0 -2px 0 var(--primary); }
 :root[data-theme="light"] .header-controls button:hover { background: var(--accent); color: var(--primary); }
-:root[data-theme="light"] .contact-fields input, :root[data-theme="light"] .contact-fields textarea { background: var(--secondary); }
+:root[data-theme="light"] .contact-fields input, :root[data-theme="light"] .contact-fields textarea { background: var(--card); }
+:root[data-theme="light"] .blog-art { border: 1px solid var(--border); }
+:root[data-theme="light"] .header-controls button { background: var(--secondary); color: var(--primary); }
 :root[data-theme="light"] .project-open { color: var(--primary); }
 :root[data-theme="light"] .hero-signature { color: var(--muted-foreground); }
 :root[data-theme="light"] .blog-art .ascii-planet { color: var(--artwork-foreground); }
