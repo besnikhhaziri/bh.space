@@ -8,7 +8,13 @@ export function AsciiPlanet() {
     if (!canvas || !ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let color = getComputedStyle(canvas).color;
-    const updateColor = () => { color = getComputedStyle(canvas).color; if (reduced) draw(performance.now()); };
+    let light = document.documentElement.dataset["theme"] === "light";
+    const updateColor = () => {
+      color = getComputedStyle(canvas).color;
+      light = document.documentElement.dataset["theme"] === "light";
+      last = 0;
+      if (reduced) draw(performance.now());
+    };
     let frame = 0;
     let last = 0;
     const draw = (time: number) => {
@@ -40,7 +46,8 @@ export function AsciiPlanet() {
         points.sort((a, b) => a.z - b.z);
         for (const point of points) {
           ctx.fillStyle = color;
-          ctx.globalAlpha = .2 + (point.z + 160) / 440;
+          const depth = (point.z + 160) / 440;
+          ctx.globalAlpha = light ? Math.min(1, .5 + depth * .65) : .2 + depth;
           ctx.fillText(point.char, 300 + point.x, 225 + point.y);
         }
         ctx.globalAlpha = .65;
@@ -52,9 +59,21 @@ export function AsciiPlanet() {
       }
       if (!reduced) frame = requestAnimationFrame(draw);
     };
+    const resize = () => {
+      const width = Math.max(1, Math.round(canvas.getBoundingClientRect().width * window.devicePixelRatio));
+      const height = Math.round(width * 440 / 600);
+      canvas.width = width;
+      canvas.height = height;
+      ctx.setTransform(width / 600, 0, 0, height / 440, 0, 0);
+      last = 0;
+      if (reduced) draw(performance.now());
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
     frame = requestAnimationFrame(draw);
     window.addEventListener("bh-theme-change", updateColor);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("bh-theme-change", updateColor); };
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("bh-theme-change", updateColor); };
   }, []);
-  return <canvas ref={ref} width={600} height={440} className="ascii-planet text-planet" role="img" aria-label="An animated ringed planet drawn in ASCII characters" />;
+  return <canvas ref={ref} width={600} height={440} className="ascii-planet text-planet aspect-[600/440]" role="img" aria-label="An animated ringed planet drawn in ASCII characters" />;
 }

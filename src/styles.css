@@ -56,9 +56,9 @@
   --accent: oklch(.85 .06 305);
   --muted-foreground: oklch(.46 .045 304);
   --border: oklch(.83 .04 305);
-  --planet: oklch(.52 .135 302);
+  --planet: oklch(.36 .125 302);
   --artwork: oklch(.89 .048 305);
-  --artwork-foreground: oklch(.48 .13 302);
+  --artwork-foreground: var(--planet);
   --mint: oklch(.45 .1 160);
   --warm: oklch(.5 .1 48);
   --button-shadow: 0 4px 0 oklch(.78 .06 305), inset 0 1px 0 oklch(1 0 0);
