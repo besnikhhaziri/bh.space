@@ -1,6 +1,6 @@
 # Roadmap
 - [ ] Replace header branding with the reference star and update the favicon.
-- [ ] Apply and verify the selected soft lavender light mode, with pale artwork backgrounds and gentle purple controls.
+- [x] Apply and verify the selected soft lavender light mode, with pale artwork backgrounds and gentle purple controls.
 - [ ] Add and verify opt-in music alongside the theme control.
 - [x] Restore lavender palette and original ASCII planet identity.
 - [x] Match project cards and illustrated blog rows to the supplied examples.
