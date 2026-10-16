@@ -18,3 +18,5 @@
 - Keep click interactions silent and manage the persistent light/dark display preference in SiteShell; theme changes notify canvas artwork so its colors stay synchronized.
 - Keep opt-in ambient music in a browser-safe shared audio hook so playback survives page navigation and never starts without a user gesture.
 - Use project artwork cards and a reusable illustrated post-list variant; keep the compact post list on the home page for scannability.
+
+- Keep the supplied heritage silhouettes and function graph in shared IdentityArtwork, driven by SiteShell’s existing theme attribute so artwork updates across every page without duplicate theme state.
