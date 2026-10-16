@@ -24,7 +24,8 @@ async function toggle() {
     await audio.play();
     playing = true;
     notify();
-  } catch {
+  } catch (error) {
+    console.warn("music playback failed", error);
     playing = false;
     notify();
   }
