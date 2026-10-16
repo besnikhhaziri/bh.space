@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Apply and verify matching blue labeled theme and music buttons.
 - [ ] Replace header branding with the reference star and update the favicon.
 - [x] Apply and verify the selected soft lavender light mode, with pale artwork backgrounds and gentle purple controls.
 - [ ] Add and verify opt-in music alongside the theme control.
