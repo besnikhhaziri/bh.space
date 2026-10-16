@@ -10,6 +10,7 @@ const subscribe = (listener: () => void) => { listeners.add(listener); return ()
 const notify = () => listeners.forEach(listener => listener());
 
 async function toggle() {
+  console.warn("music toggle called", playing, track.url);
   try {
     audio ??= new Audio(track.url);
     audio.loop = true;
