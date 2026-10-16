@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, Home, NotebookPen, UserRound, FolderCode, Send } from "lucide-react";
+import { ArrowUpRight, Music2, Pause, Home, NotebookPen, UserRound, FolderCode, Send } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useMusic } from "@/hooks/use-music";
@@ -39,7 +39,7 @@ export function SiteShell({ children, home = false }: { children: ReactNode; hom
     <header className="site-header">
       <Link to="/" className="wordmark" aria-label="Besnik Haziri home"><svg className="brand-star text-primary" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6 6l20 20M6 26L26 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>bh<span className="text-muted-foreground">.space</span></Link>
       <nav className="header-nav" aria-label="Main navigation">{navigation.map(item => <Link key={item.to} to={item.to} className={pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to + "/")) ? "active" : ""}><item.icon size={13} /><span>{item.label}</span></Link>)}</nav>
-      <div className="header-controls"><Button variant="ghost" className="header-toggle" onClick={() => void music.toggle()} aria-pressed={music.playing}>{music.playing ? "⏸️ Pause Music" : "🎵 Play Music"}</Button><Button id="theme-toggle" variant="ghost" className="header-toggle" onClick={toggleTheme}>{theme === "dark" ? "☀️ White Mode" : "🌙 Dark Mode"}</Button></div>
+      <div className="header-controls"><Button variant="ghost" className="header-toggle" onClick={() => void music.toggle()} aria-pressed={music.playing}>{music.playing ? <Pause aria-hidden="true" /> : <Music2 aria-hidden="true" />}<span>{music.playing ? "Pause Music" : "Play Music"}</span></Button><Button id="theme-toggle" variant="ghost" className="header-toggle" onClick={toggleTheme}>{theme === "dark" ? "☀️ White Mode" : "🌙 Dark Mode"}</Button></div>
     </header>
     <main key={pathname} className={home ? "page-enter" : "inner-page page-enter"}>{children}</main>
     <footer className="site-footer"><span>© 2026 Besnik Haziri</span><span className="footer-note">Somewhere in orbit.</span><Link to="/contact" className="footer-link">Write to me <ArrowUpRight size={13} /></Link></footer>
