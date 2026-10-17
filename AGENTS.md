@@ -14,9 +14,9 @@
 - Render the original animated ASCII planet with a display-density-aware browser canvas and respect reduced motion so the artwork stays crisp and works safely with SSR.
 
 - Keep project descriptions in a browser-safe shared module and use project detail routes for clickable entries, so every project has a real destination.
-- Keep the supplied smile and hover underline in the header wordmark and the eight-ray star favicon; keep the ASCII planet as artwork rather than the brand mark.
+- Keep the text-only header wordmark and its hover underline and the eight-ray star favicon; keep the ASCII planet as artwork rather than the brand mark.
 - Keep click interactions silent and manage the persistent light/dark display preference in SiteShell; theme changes notify canvas artwork so its colors stay synchronized.
 - Keep opt-in ambient music in a browser-safe shared audio hook so playback survives page navigation and never starts without a user gesture.
 - Use project artwork cards and a reusable illustrated post-list variant; keep the compact post list on the home page for scannability.
 
-- Keep the supplied heritage silhouettes and function graph in shared IdentityArtwork within SiteShell's top personal strip, driven by its existing theme attribute so artwork updates across every page without duplicate theme state.
+- Keep heritage artwork in the shared header beside the controls and the function graph beside the Home greeting, with separate browser-safe exports so each illustration has one placement and inherits the existing theme.

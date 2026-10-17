@@ -3,7 +3,7 @@ import { ArrowUpRight, Music2, Pause, Sun, Moon, Home, NotebookPen, UserRound, F
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useMusic } from "@/hooks/use-music";
-import { IdentityArtwork } from "@/components/identity-artwork";
+import { HeritageArtwork } from "@/components/identity-artwork";
 
 export const navigation = [{ to: "/", label: "Home", number: "01", icon: Home }, { to: "/blog", label: "Blog", number: "02", icon: NotebookPen }, { to: "/about", label: "About me", number: "03", icon: UserRound }, { to: "/projects", label: "Projects", number: "04", icon: FolderCode }, { to: "/contact", label: "Contact", number: "05", icon: Send }] as const;
 
@@ -38,11 +38,11 @@ export function SiteShell({ children, home = false }: { children: ReactNode; hom
   }, []);
   return <div className={`site-wrap${pressed ? " click-feedback" : ""}`}>
     <header className="site-header">
-      <Link to="/" className="wordmark" aria-label="Besnik Haziri home"><svg className="header-smile" width="25" height="25" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="5" fill="none" /><circle cx="35" cy="35" r="5" fill="currentColor" /><circle cx="65" cy="35" r="5" fill="currentColor" /><path d="M30 60 Q50 80 70 60" stroke="currentColor" strokeWidth="5" fill="none" /></svg><span className="header-title-text">bh<span className="text-muted-foreground">.space</span></span></Link>
+      <Link to="/" className="wordmark" aria-label="Besnik Haziri home"><span className="header-title-text">bh<span className="text-muted-foreground">.space</span></span></Link>
       <nav className="header-nav" aria-label="Main navigation">{navigation.map(item => <Link key={item.to} to={item.to} className={pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to + "/")) ? "active" : ""}><item.icon size={13} /><span>{item.label}</span></Link>)}</nav>
-      <div className="header-controls"><Button variant="ghost" className="header-toggle" onClick={() => void music.toggle()} aria-pressed={music.playing}>{music.playing ? <Pause aria-hidden="true" /> : <Music2 aria-hidden="true" />}<span>{music.playing ? "Pause Music" : "Play Music"}</span></Button><Button id="theme-toggle" variant="ghost" className="header-toggle" onClick={toggleTheme}>{theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}<span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span></Button></div>
+      <div className="header-controls"><HeritageArtwork /><Button variant="ghost" className="header-toggle" onClick={() => void music.toggle()} aria-pressed={music.playing}>{music.playing ? <Pause aria-hidden="true" /> : <Music2 aria-hidden="true" />}<span>{music.playing ? "Pause Music" : "Play Music"}</span></Button><Button id="theme-toggle" variant="ghost" className="header-toggle" onClick={toggleTheme}>{theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}<span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span></Button></div>
     </header>
-    <div className="personal-strip">{home && <div className="song-emerge" aria-label="Chasing the Sky"><span>Chasing</span><span>the Sky</span></div>}<IdentityArtwork /></div>
+    {home && <div className="personal-strip"><div className="song-emerge" aria-label="Chasing the Sky"><span>Chasing</span><span>the Sky</span></div></div>}
     <main key={pathname} className={home ? "page-enter" : "inner-page page-enter"}>{children}</main>
     <footer className="site-footer"><span>© 2026 Besnik Haziri</span><span className="footer-note">Somewhere in orbit.</span><Link to="/contact" className="footer-link">Write to me <ArrowUpRight size={13} /></Link></footer>
   </div>;
