@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Match uploaded pill buttons and add theme-aware Kosovo/Albanian artwork with the supplied function graph.
+- [ ] Blend theme/music buttons into the page, reposition heritage/function artwork, and apply the supplied smile and text effects.
+- [ ] Add requested song lyrics — waiting for the user to supply the excerpt; animated song title is used meanwhile.
 - [x] Apply and verify matching blue labeled theme and music buttons.
 - [x] Replace header branding with the reference star and update the favicon.
 - [x] Apply and verify the selected soft lavender light mode, with pale artwork backgrounds and gentle purple controls.
