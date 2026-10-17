@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Blend theme/music buttons into the page, reposition heritage/function artwork, and apply the supplied smile and text effects.
+- [x] Blend theme/music buttons into the page, reposition heritage/function artwork, and apply the supplied smile and text effects; verified both themes, music, and mobile layout.
 - [ ] Add requested song lyrics — waiting for the user to supply the excerpt; animated song title is used meanwhile.
 - [x] Apply and verify matching blue labeled theme and music buttons.
 - [x] Replace header branding with the reference star and update the favicon.
