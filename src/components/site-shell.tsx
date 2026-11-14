@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useMusic } from "@/hooks/use-music";
 import { HeritageArtwork } from "@/components/identity-artwork";
+import { PixelPets } from "@/components/pixel-pets";
 
 export const navigation = [{ to: "/", label: "Home", number: "01", icon: Home }, { to: "/blog", label: "Blog", number: "02", icon: NotebookPen }, { to: "/about", label: "About me", number: "03", icon: UserRound }, { to: "/projects", label: "Projects", number: "04", icon: FolderCode }, { to: "/contact", label: "Contact", number: "05", icon: Send }] as const;
 
@@ -45,6 +46,7 @@ export function SiteShell({ children, home = false }: { children: ReactNode; hom
     {home && <div className="personal-strip"><div className="song-emerge" aria-label="Chasing the Sky"><span>Chasing</span><span>the Sky</span></div></div>}
     <main key={pathname} className={home ? "page-enter" : "inner-page page-enter"}>{children}</main>
     <footer className="site-footer"><span>© 2026 Besnik Haziri</span><span className="footer-note">Somewhere in orbit.</span><Link to="/contact" className="footer-link">Write to me <ArrowUpRight size={13} /></Link></footer>
+    <PixelPets />
   </div>;
 }
 export function GameNavigation() {

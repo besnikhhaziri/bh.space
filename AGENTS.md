@@ -20,3 +20,4 @@
 - Use project artwork cards and a reusable illustrated post-list variant; keep the compact post list on the home page for scannability.
 
 - Keep heritage artwork in the shared header beside the controls and the function graph beside the Home greeting, with separate browser-safe exports so each illustration has one placement and inherits the existing theme.
+- Keep pixel pets in a shared, browser-animated overlay with a transparent lane, accessible pause control, and reduced-motion support so pets never block page navigation or run during SSR.
