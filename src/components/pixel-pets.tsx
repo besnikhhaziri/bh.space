@@ -48,12 +48,18 @@ export function PixelPets() {
       const edge = Math.max(0, container.clientWidth - (container.clientWidth < 500 ? 48 : 64));
       walkers.current.forEach((element, index) => {
         if (!element) return;
-        if (!paused && !reduced) positions[index] += directions[index] * speeds[index] * delta;
-        if (positions[index] >= edge) directions[index] = -1;
-        if (positions[index] <= 0) directions[index] = 1;
-        positions[index] = Math.max(0, Math.min(edge, positions[index]));
-        element.style.transform = `translateX(${positions[index]}px)`;
-        element.dataset.direction = directions[index] === 1 ? "right" : "left";
+        let position = positions[index];
+        let direction = directions[index];
+        const speed = speeds[index];
+        if (position === undefined || direction === undefined || speed === undefined) return;
+        if (!paused && !reduced) position += direction * speed * delta;
+        if (position >= edge) direction = -1;
+        if (position <= 0) direction = 1;
+        position = Math.max(0, Math.min(edge, position));
+        positions[index] = position;
+        directions[index] = direction;
+        element.style.transform = `translateX(${position}px)`;
+        element.dataset["direction"] = direction === 1 ? "right" : "left";
       });
       frame = requestAnimationFrame(draw);
     };
