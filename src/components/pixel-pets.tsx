@@ -16,7 +16,14 @@ function Animal({ kind }: { kind: "cat" | "dog" }) {
   </svg>;
 }
 
-const pets = ["Claude companion", "Pixel cat", "Pixel dog"];
+function LittlePet({ kind }: { kind: "rabbit" | "frog" | "duck" }) {
+  return <svg viewBox="0 0 32 28" aria-hidden="true" className={`pet-animal pet-${kind}`} shapeRendering="crispEdges">
+    {kind === "rabbit" ? <><path className="pet-fur" d="M9 13H26V24H9Z M17 7H29V19H17Z M18 0H22V9H18Z M25 0H29V9H25Z M4 18H10V24H4Z" /><path className="pet-ear" d="M19 2H21V7H19Z M26 2H28V7H26Z" /><path className="pet-ink" d="M24 11H26V14H24Z M28 16H30V18H28Z" /></> : kind === "frog" ? <><path className="pet-fur" d="M5 11H28V23H5Z M8 5H14V13H8Z M21 5H27V13H21Z" /><path className="pet-cream" d="M9 7H13V11H9Z M22 7H26V11H22Z M12 16H24V22H12Z" /><path className="pet-ink" d="M11 8H13V10H11Z M24 8H26V10H24Z M17 17H24V19H17Z" /></> : <><path className="pet-fur" d="M5 14H25V24H5Z M18 5H28V18H18Z M2 12H7V18H2Z" /><path className="pet-ear" d="M27 12H32V16H27Z" /><path className="pet-cream" d="M10 17H19V22H10Z" /><path className="pet-ink" d="M24 8H26V11H24Z" /></>}
+    <g className="pet-legs"><path className="pet-ear" d="M8 23H13V27H8Z M22 23H27V27H22Z" /></g>
+  </svg>;
+}
+
+const pets = ["Claude companion", "Pixel cat", "Pixel dog", "Pixel rabbit", "Pixel frog", "Pixel duck", "Pixel kitten"];
 
 export function PixelPets() {
   const lane = useRef<HTMLDivElement>(null);
@@ -25,6 +32,7 @@ export function PixelPets() {
   const [reduced, setReduced] = useState(false);
   const [greeting, setGreeting] = useState<number | null>(null);
   const greetingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const roaming = useRef(pets.map((_, index) => ({ x: 0, y: 0, dx: index % 2 ? -1 : 1, dy: index % 3 ? 1 : -1, ready: false })));
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,27 +47,33 @@ export function PixelPets() {
     if (!container) return;
     let frame = 0;
     let last = 0;
-    const positions = [0.12, 0.48, 0.78].map(part => part * Math.max(0, container.clientWidth - 64));
-    const directions = [1, -1, 1];
-    const speeds = [23, 32, 27];
     const draw = (time: number) => {
       const delta = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
-      const edge = Math.max(0, container.clientWidth - (container.clientWidth < 500 ? 48 : 64));
+      const edge = Math.max(0, container.clientWidth - 36);
+      const floor = Math.max(0, container.clientHeight - 40);
+      const ceiling = Math.min(145, floor);
       walkers.current.forEach((element, index) => {
         if (!element) return;
-        let position = positions[index];
-        let direction = directions[index];
-        const speed = speeds[index];
-        if (position === undefined || direction === undefined || speed === undefined) return;
-        if (!paused && !reduced) position += direction * speed * delta;
-        if (position >= edge) direction = -1;
-        if (position <= 0) direction = 1;
-        position = Math.max(0, Math.min(edge, position));
-        positions[index] = position;
-        directions[index] = direction;
-        element.style.transform = `translateX(${position}px)`;
-        element.dataset["direction"] = direction === 1 ? "right" : "left";
+        const pet = roaming.current[index];
+        if (!pet) return;
+        if (!pet.ready) {
+          pet.x = edge * ((index * .137 + .08) % 1);
+          pet.y = ceiling + (floor - ceiling) * ((index * .231 + .17) % 1);
+          pet.ready = true;
+        }
+        if (!paused && !reduced) {
+          pet.x += pet.dx * (24 + index * 3) * delta;
+          pet.y += pet.dy * (16 + index * 2) * delta;
+        }
+        if (pet.x >= edge) pet.dx = -1;
+        if (pet.x <= 0) pet.dx = 1;
+        if (pet.y >= floor) pet.dy = -1;
+        if (pet.y <= ceiling) pet.dy = 1;
+        pet.x = Math.max(0, Math.min(edge, pet.x));
+        pet.y = Math.max(ceiling, Math.min(floor, pet.y));
+        element.style.transform = `translate(${pet.x}px, ${pet.y}px)`;
+        element.dataset["direction"] = pet.dx === 1 ? "right" : "left";
       });
       frame = requestAnimationFrame(draw);
     };
@@ -75,9 +89,9 @@ export function PixelPets() {
 
   return <aside className={`pixel-pets${paused || reduced ? " pets-still" : ""}`} aria-label="Pixel pets">
     <div className="pet-lane" ref={lane}>{pets.map((name, index) => <div className="pet-walker" key={name} ref={element => { walkers.current[index] = element; }}>
-      {greeting === index && <span className="pet-greeting" aria-live="polite">{index === 0 ? "hey!" : index === 1 ? "meow ♡" : "woof!"}</span>}
+      {greeting === index && <span className="pet-greeting" aria-live="polite">{["hey!", "meow ♡", "woof!", "♡", "ribbit!", "quack!", "mew!"][index]}</span>}
       <Button variant="ghost" className={`pet-button${greeting === index ? " pet-happy" : ""}`} aria-label={`Pet ${name}`} title={`Pet ${name}`} onClick={() => greet(index)}>
-        <span className="pet-sprite">{index === 0 ? <img src={companion.url} alt="" width={69} height={49} draggable={false} /> : <Animal kind={index === 1 ? "cat" : "dog"} />}</span>
+        <span className="pet-sprite">{index === 0 ? <img src={companion.url} alt="" width={69} height={49} draggable={false} /> : index === 3 || index === 4 || index === 5 ? <LittlePet kind={index === 3 ? "rabbit" : index === 4 ? "frog" : "duck"} /> : <Animal kind={index === 2 ? "dog" : "cat"} />}</span>
       </Button>
     </div>)}</div>
     <Button variant="ghost" size="icon" className="pet-motion-toggle" aria-label={paused ? "Let pets wander" : "Pause pets"} title={paused ? "Let pets wander" : "Pause pets"} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</Button>

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add seven smaller pets that roam horizontally and vertically around the page; verified both axes, pause, reactions, mobile sizing, and reduced motion.
 - [x] Add moving pixel companions from the uploaded Claude-style pet and original editor-style animals; verified movement, pause, pet reactions, navigation, both themes, and narrow screens.
 - [x] Remove the face, move heritage artwork beside the controls, put the graph beside the greeting, and match the uploaded bottom-first text animation in the upper-right song area; verified both themes, narrow screens, controls, and page links.
 - [x] Blend theme/music buttons into the page, reposition heritage/function artwork, and apply the supplied smile and text effects; verified both themes, music, and mobile layout.
