@@ -47,38 +47,61 @@ export function PixelPets() {
     if (!container) return;
     let frame = 0;
     let last = 0;
+    let obstacles: DOMRect[] = [];
+    let measured = 0;
+    const selector = "main a, main button, main h1, main h2, main h3, main p, main li, main canvas, main img, main input, main textarea, main label, main .eyebrow, main .project-card, main .blog-entry, main .post-row, main .game-button, header a, header button, header nav, header .heritage-mark, footer, .personal-strip, .hud-bar";
+    const measure = () => {
+      const box = container.getBoundingClientRect();
+      obstacles = Array.from(document.querySelectorAll(selector)).map(node => {
+        const r = node.getBoundingClientRect();
+        return new DOMRect(r.left - box.left - 6, r.top - box.top - 6, r.width + 12, r.height + 12);
+      }).filter(r => r.width > 12 && r.height > 12 && r.bottom > 0 && r.top < box.height);
+    };
+    const blocked = (x: number, y: number) => obstacles.some(r => x < r.right && x + 36 > r.left && y < r.bottom && y + 32 > r.top);
+    const onScroll = () => { measured = 0; };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     const draw = (time: number) => {
       const delta = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
+      if (time - measured > 400) { measure(); measured = time; }
       const edge = Math.max(0, container.clientWidth - 36);
-      const floor = Math.max(0, container.clientHeight - 40);
-      const ceiling = Math.min(145, floor);
+      const floor = Math.max(0, container.clientHeight - 32);
       walkers.current.forEach((element, index) => {
         if (!element) return;
         const pet = roaming.current[index];
         if (!pet) return;
-        if (!pet.ready) {
-          pet.x = edge * ((index * .137 + .08) % 1);
-          pet.y = ceiling + (floor - ceiling) * ((index * .231 + .17) % 1);
+        if (!pet.ready || blocked(pet.x, pet.y)) {
+          let found = false;
+          for (let attempt = 0; attempt < 60 && !found; attempt++) {
+            const x = Math.random() * edge, y = Math.random() * floor;
+            if (!blocked(x, y)) { pet.x = x; pet.y = y; found = true; }
+          }
           pet.ready = true;
+          element.style.opacity = found ? "1" : "0";
+          element.style.pointerEvents = found ? "" : "none";
         }
         if (!paused && !reduced) {
-          pet.x += pet.dx * (24 + index * 3) * delta;
-          pet.y += pet.dy * (16 + index * 2) * delta;
+          const nx = pet.x + pet.dx * (24 + index * 3) * delta;
+          const ny = pet.y + pet.dy * (16 + index * 2) * delta;
+          if (!blocked(nx, ny)) { pet.x = nx; pet.y = ny; }
+          else if (!blocked(pet.x, ny)) { pet.dx *= -1; pet.y = ny; }
+          else if (!blocked(nx, pet.y)) { pet.dy *= -1; pet.x = nx; }
+          else { pet.dx *= -1; pet.dy *= -1; }
         }
         if (pet.x >= edge) pet.dx = -1;
         if (pet.x <= 0) pet.dx = 1;
         if (pet.y >= floor) pet.dy = -1;
-        if (pet.y <= ceiling) pet.dy = 1;
+        if (pet.y <= 0) pet.dy = 1;
         pet.x = Math.max(0, Math.min(edge, pet.x));
-        pet.y = Math.max(ceiling, Math.min(floor, pet.y));
+        pet.y = Math.max(0, Math.min(floor, pet.y));
         element.style.transform = `translate(${pet.x}px, ${pet.y}px)`;
         element.dataset["direction"] = pet.dx === 1 ? "right" : "left";
       });
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, [paused, reduced]);
 
   function greet(index: number) {
