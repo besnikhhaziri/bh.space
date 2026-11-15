@@ -118,7 +118,7 @@ export function PixelPets() {
       <Button variant="ghost" className={`pet-button${greeting === index ? " pet-happy" : ""}`} aria-label={`Pet ${name}`} title={`Drag or pet ${name}`} onPointerDown={event => { const pet = roaming.current[index]; const box = lane.current?.getBoundingClientRect(); if (!pet || !box) return; event.currentTarget.setPointerCapture(event.pointerId); drag.current = { index, ox: event.clientX - box.left - pet.x, oy: event.clientY - box.top - pet.y, moved: false }; }}
         onPointerMove={event => { const d = drag.current; const pet = roaming.current[index]; const box = lane.current?.getBoundingClientRect(); if (!d || d.index !== index || !pet || !box) return; d.moved = true; pet.x = Math.max(0, Math.min(box.width - 36, event.clientX - box.left - d.ox)); pet.y = Math.max(0, Math.min(box.height - 32, event.clientY - box.top - d.oy)); const el = walkers.current[index]; if (el) el.style.transform = `translate(${pet.x}px, ${pet.y}px)`; }}
         onPointerUp={() => { const d = drag.current; drag.current = null; if (d && !d.moved) greet(index); }}
-        onPointerCancel={() => { drag.current = null; }}>
+        onPointerCancel={() => { drag.current = null; }} onClick={event => { if (event.detail === 0) greet(index); }}>
         <span className="pet-sprite">{index === 0 ? <img src={companion.url} alt="" width={69} height={49} draggable={false} /> : index === 3 || index === 4 || index === 5 ? <LittlePet kind={index === 3 ? "rabbit" : index === 4 ? "frog" : "duck"} /> : <Animal kind={index === 2 ? "dog" : "cat"} />}</span>
       </Button>
     </div>)}</div>
