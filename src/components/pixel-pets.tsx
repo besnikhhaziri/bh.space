@@ -33,6 +33,7 @@ export function PixelPets() {
   const [greeting, setGreeting] = useState<number | null>(null);
   const greetingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const roaming = useRef(pets.map((_, index) => ({ x: 0, y: 0, dx: index % 2 ? -1 : 1, dy: index % 3 ? 1 : -1, ready: false })));
+  const drag = useRef<{ index: number; ox: number; oy: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -49,7 +50,7 @@ export function PixelPets() {
     let last = 0;
     let obstacles: DOMRect[] = [];
     let measured = 0;
-    const selector = "main a, main button, main h1, main h2, main h3, main p, main li, main canvas, main img, main input, main textarea, main label, main .eyebrow, main .project-card, main .blog-entry, main .post-row, main .game-button, header a, header button, header nav, header .heritage-mark, footer, .personal-strip, .hud-bar";
+    const selector = "main a, main button, main h1, main h2, main h3, main p, main li, main canvas, main img, main input, main textarea, main label, main .eyebrow, main .project-card, main .blog-entry, main .post-row, main .game-button, header a, header button, header nav, header .heritage-mark, footer, .personal-strip";
     const measure = () => {
       const box = container.getBoundingClientRect();
       obstacles = Array.from(document.querySelectorAll(selector)).map(node => {
@@ -71,6 +72,7 @@ export function PixelPets() {
         if (!element) return;
         const pet = roaming.current[index];
         if (!pet) return;
+        if (drag.current?.index === index) { element.style.transform = `translate(${pet.x}px, ${pet.y}px)`; return; }
         if (!pet.ready || blocked(pet.x, pet.y)) {
           let found = false;
           for (let attempt = 0; attempt < 60 && !found; attempt++) {
@@ -113,7 +115,10 @@ export function PixelPets() {
   return <aside className={`pixel-pets${paused || reduced ? " pets-still" : ""}`} aria-label="Pixel pets">
     <div className="pet-lane" ref={lane}>{pets.map((name, index) => <div className="pet-walker" key={name} ref={element => { walkers.current[index] = element; }}>
       {greeting === index && <span className="pet-greeting" aria-live="polite">{["hey!", "meow ♡", "woof!", "♡", "ribbit!", "quack!", "mew!"][index]}</span>}
-      <Button variant="ghost" className={`pet-button${greeting === index ? " pet-happy" : ""}`} aria-label={`Pet ${name}`} title={`Pet ${name}`} onClick={() => greet(index)}>
+      <Button variant="ghost" className={`pet-button${greeting === index ? " pet-happy" : ""}`} aria-label={`Pet ${name}`} title={`Drag or pet ${name}`} onPointerDown={event => { const pet = roaming.current[index]; const box = lane.current?.getBoundingClientRect(); if (!pet || !box) return; event.currentTarget.setPointerCapture(event.pointerId); drag.current = { index, ox: event.clientX - box.left - pet.x, oy: event.clientY - box.top - pet.y, moved: false }; }}
+        onPointerMove={event => { const d = drag.current; const pet = roaming.current[index]; const box = lane.current?.getBoundingClientRect(); if (!d || d.index !== index || !pet || !box) return; d.moved = true; pet.x = Math.max(0, Math.min(box.width - 36, event.clientX - box.left - d.ox)); pet.y = Math.max(0, Math.min(box.height - 32, event.clientY - box.top - d.oy)); const el = walkers.current[index]; if (el) el.style.transform = `translate(${pet.x}px, ${pet.y}px)`; }}
+        onPointerUp={() => { const d = drag.current; drag.current = null; if (d && !d.moved) greet(index); }}
+        onPointerCancel={() => { drag.current = null; }} onClick={event => { if (event.detail === 0) greet(index); }}>
         <span className="pet-sprite">{index === 0 ? <img src={companion.url} alt="" width={69} height={49} draggable={false} /> : index === 3 || index === 4 || index === 5 ? <LittlePet kind={index === 3 ? "rabbit" : index === 4 ? "frog" : "duck"} /> : <Animal kind={index === 2 ? "dog" : "cat"} />}</span>
       </Button>
     </div>)}</div>

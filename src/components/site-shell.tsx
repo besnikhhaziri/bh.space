@@ -8,23 +8,6 @@ import { PixelPets } from "@/components/pixel-pets";
 
 export const navigation = [{ to: "/", label: "Home", number: "01", icon: Home }, { to: "/blog", label: "Blog", number: "02", icon: NotebookPen }, { to: "/about", label: "About me", number: "03", icon: UserRound }, { to: "/projects", label: "Projects", number: "04", icon: FolderCode }, { to: "/contact", label: "Contact", number: "05", icon: Send }] as const;
 
-function HudBar() {
-  const [time, setTime] = useState("");
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const tick = () => setTime(new Date().toLocaleTimeString("en-GB", { hour12: false }));
-    const scroll = () => { const max = document.documentElement.scrollHeight - innerHeight; setProgress(max > 0 ? scrollY / max : 0); };
-    tick(); scroll();
-    const id = setInterval(tick, 1000);
-    addEventListener("scroll", scroll, { passive: true });
-    return () => { clearInterval(id); removeEventListener("scroll", scroll); };
-  }, []);
-  return <>
-    <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
-    <div className="hud-bar" aria-hidden="true"><span className="hud-dot" />SYS ONLINE<span>LOCAL {time || "--:--:--"}</span><span>ORBIT {Math.round(progress * 100).toString().padStart(3, "0")}%</span></div>
-  </>;
-}
-
 export function SiteShell({ children, home = false }: { children: ReactNode; home?: boolean }) {
   const pathname = useLocation({ select: location => location.pathname });
   const music = useMusic();
@@ -63,7 +46,6 @@ export function SiteShell({ children, home = false }: { children: ReactNode; hom
     {home && <div className="personal-strip"><div className="song-emerge" aria-label="Chasing the Sky"><span>Chasing</span><span>the Sky</span></div></div>}
     <main key={pathname} className={home ? "page-enter" : "inner-page page-enter"}>{children}</main>
     <footer className="site-footer"><span>© 2026 Besnik Haziri</span><span className="footer-note">Somewhere in orbit.</span><Link to="/contact" className="footer-link">Write to me <ArrowUpRight size={13} /></Link></footer>
-    <HudBar />
     <PixelPets />
   </div>;
 }
