@@ -375,3 +375,37 @@
 @keyframes pet-tail { 50% { transform: rotate(-12deg); } }
 @keyframes pet-hop { 50% { transform: translateY(-15px); } }
 @media (max-width: 640px) { .pet-walker, .pet-button, .pet-button .pet-sprite, .pet-button .pet-animal { width: 28px; height: 26px; } .pet-sprite img { width: 28px; height: 21px; margin-top: 3px; } .pet-greeting { bottom: 32px; } }
+
+/* Futuristic console layer */
+:root { --hud-line: color-mix(in oklab, var(--primary) 14%, transparent); --hud-glow: color-mix(in oklab, var(--primary) 45%, transparent); }
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
+    linear-gradient(var(--hud-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hud-line) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(0deg, color-mix(in oklab, var(--foreground) 3%, transparent) 0 1px, transparent 1px 3px); }
+:root[data-theme="light"] body::after { opacity: .5; }
+.site-header { backdrop-filter: blur(10px); border-bottom: 1px solid var(--hud-line); }
+.hero-copy h1 span { text-shadow: 0 0 22px var(--hud-glow); }
+.ascii-planet { filter: drop-shadow(0 0 14px var(--hud-glow)); }
+.game-button, .project-card, .blog-entry, .contact-form { position: relative; }
+.game-button::before, .project-card::before, .blog-entry::before, .contact-form::before {
+  content: ""; position: absolute; inset: -1px; pointer-events: none; border-radius: inherit;
+  background:
+    linear-gradient(var(--primary), var(--primary)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) bottom right / 1px 12px no-repeat;
+  opacity: .7; transition: opacity .2s, filter .2s;
+}
+.game-button:hover::before, .project-card:hover::before, .blog-entry:hover::before { opacity: 1; filter: drop-shadow(0 0 6px var(--primary)); }
+.game-button:hover, .project-card:hover, .blog-entry:hover { box-shadow: 0 0 0 1px var(--hud-glow), 0 0 28px -8px var(--hud-glow); }
+.eyebrow::before { content: "▸"; color: var(--primary); }
+.page-heading h1 { text-shadow: 0 0 24px var(--hud-glow); }
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow::before { animation: hud-blink 1.6s steps(2) infinite; }
+}
+@keyframes hud-blink { 50% { opacity: 0; } }
