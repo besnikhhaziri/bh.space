@@ -1,12 +1,12 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, Music2, Pause, Sun, Moon, Home, NotebookPen, UserRound, FolderCode, Send } from "lucide-react";
+import { ArrowUpRight, Music2, Pause, Sun, Moon, Home, NotebookPen, UserRound, FolderCode, Send, Images } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useMusic } from "@/hooks/use-music";
 import { HeritageArtwork } from "@/components/identity-artwork";
 import { PixelPets } from "@/components/pixel-pets";
 
-export const navigation = [{ to: "/", label: "Home", number: "01", icon: Home }, { to: "/blog", label: "Blog", number: "02", icon: NotebookPen }, { to: "/about", label: "About me", number: "03", icon: UserRound }, { to: "/projects", label: "Projects", number: "04", icon: FolderCode }, { to: "/contact", label: "Contact", number: "05", icon: Send }] as const;
+export const navigation = [{ to: "/", label: "Home", number: "01", icon: Home }, { to: "/blog", label: "Blog", number: "02", icon: NotebookPen }, { to: "/about", label: "About me", number: "03", icon: UserRound }, { to: "/projects", label: "Projects", number: "04", icon: FolderCode }, { to: "/gallery", label: "Gallery", number: "05", icon: Images }, { to: "/contact", label: "Contact", number: "06", icon: Send }] as const;
 
 export function SiteShell({ children, home = false }: { children: ReactNode; home?: boolean }) {
   const pathname = useLocation({ select: location => location.pathname });
