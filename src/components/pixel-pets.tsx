@@ -50,7 +50,7 @@ export function PixelPets() {
     let last = 0;
     let obstacles: DOMRect[] = [];
     let measured = 0;
-    const selector = "main a, main button, main h1, main h2, main h3, main p, main li, main canvas, main img, main input, main textarea, main label, main .eyebrow, main .project-card, main .blog-entry, main .post-row, main .game-button, header a, header button, header nav, header .heritage-mark, footer, .personal-strip";
+    const selector = "main a, main button, main h1, main h2, main h3, main p, main li, main canvas, main img, main input, main textarea, main label, main .eyebrow, main .project-card, main .gallery-item, main .blog-entry, main .post-row, main .game-button, header a, header button, header nav, header .heritage-mark, footer, .personal-strip";
     const measure = () => {
       const box = container.getBoundingClientRect();
       obstacles = Array.from(document.querySelectorAll(selector)).map(node => {
