@@ -410,3 +410,10 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 }
 @keyframes hud-blink { 50% { opacity: 0; } }
 .pet-button { touch-action: none; cursor: grab; } .pet-button:active { cursor: grabbing; }
+
+.gallery-grid { columns: 2 280px; column-gap: 1.25rem; }
+.gallery-item { break-inside: avoid; margin: 0 0 1.25rem; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card); transition: transform .25s ease, box-shadow .25s ease; }
+.gallery-item:hover { transform: translateY(-4px); box-shadow: 0 10px 30px -12px var(--primary); }
+.gallery-item img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.gallery-item figcaption { display: flex; flex-direction: column; gap: .2rem; padding: .8rem 1rem; font-family: "Space Mono", monospace; font-size: .8rem; color: var(--muted-foreground); }
+.gallery-item figcaption strong { color: var(--foreground); font-family: "Space Grotesk", sans-serif; font-size: 1rem; }
