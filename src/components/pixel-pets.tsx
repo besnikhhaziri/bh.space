@@ -65,7 +65,7 @@ export function PixelPets() {
     const draw = (time: number) => {
       const delta = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
-      if (time - measured > 400) { measure(); measured = time; }
+      if (time - measured > 1500) { measure(); measured = time; }
       const edge = Math.max(0, container.clientWidth - 36);
       const floor = Math.max(0, container.clientHeight - 32);
       walkers.current.forEach((element, index) => {

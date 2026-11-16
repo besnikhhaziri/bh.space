@@ -384,11 +384,11 @@ body {
     linear-gradient(var(--hud-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--hud-line) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(0deg, color-mix(in oklab, var(--foreground) 3%, transparent) 0 1px, transparent 1px 3px); }
 :root[data-theme="light"] body::after { opacity: .5; }
-.site-header { backdrop-filter: blur(10px); border-bottom: 1px solid var(--hud-line); }
+.site-header { backdrop-filter: blur(4px); border-bottom: 1px solid var(--hud-line); }
 .hero-copy h1 span { text-shadow: 0 0 22px var(--hud-glow); }
 .ascii-planet { filter: drop-shadow(0 0 14px var(--hud-glow)); }
 .game-button, .project-card, .blog-entry, .contact-form { position: relative; }
