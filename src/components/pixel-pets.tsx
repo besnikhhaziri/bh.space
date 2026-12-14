@@ -84,21 +84,42 @@ export function PixelPets() {
           element.style.pointerEvents = found ? "" : "none";
         }
         if (!paused && !reduced) {
-          const nx = pet.x + pet.dx * (24 + index * 3) * delta;
-          const ny = pet.y + pet.dy * (16 + index * 2) * delta;
-          if (!blocked(nx, ny)) { pet.x = nx; pet.y = ny; }
-          else if (!blocked(pet.x, ny)) { pet.dx *= -1; pet.y = ny; }
-          else if (!blocked(nx, pet.y)) { pet.dy *= -1; pet.x = nx; }
-          else { pet.dx *= -1; pet.dy *= -1; }
+          const p = pet as typeof pet & { stuck?: number; turn?: number };
+          const speed = 46 + index * 4;
+          p.turn = (p.turn ?? 0) - delta;
+          if (p.turn <= 0) {
+            const angle = Math.random() * Math.PI * 2;
+            pet.dx = Math.cos(angle); pet.dy = Math.sin(angle);
+            p.turn = 2 + Math.random() * 3;
+          }
+          const nx = pet.x + pet.dx * speed * delta;
+          const ny = pet.y + pet.dy * speed * delta;
+          if (!blocked(nx, ny)) { pet.x = nx; pet.y = ny; p.stuck = 0; }
+          else {
+            let moved = false;
+            for (let attempt = 0; attempt < 8 && !moved; attempt++) {
+              const angle = Math.random() * Math.PI * 2;
+              const tx = pet.x + Math.cos(angle) * speed * delta, ty = pet.y + Math.sin(angle) * speed * delta;
+              if (!blocked(tx, ty)) { pet.dx = Math.cos(angle); pet.dy = Math.sin(angle); pet.x = tx; pet.y = ty; moved = true; }
+            }
+            p.stuck = moved ? 0 : (p.stuck ?? 0) + 1;
+            if ((p.stuck ?? 0) > 20) {
+              for (let attempt = 0; attempt < 60; attempt++) {
+                const x = Math.random() * edge, y = Math.random() * floor;
+                if (!blocked(x, y)) { pet.x = x; pet.y = y; break; }
+              }
+              p.stuck = 0;
+            }
+          }
         }
-        if (pet.x >= edge) pet.dx = -1;
-        if (pet.x <= 0) pet.dx = 1;
-        if (pet.y >= floor) pet.dy = -1;
-        if (pet.y <= 0) pet.dy = 1;
+        if (pet.x >= edge) pet.dx = -Math.abs(pet.dx);
+        if (pet.x <= 0) pet.dx = Math.abs(pet.dx);
+        if (pet.y >= floor) pet.dy = -Math.abs(pet.dy);
+        if (pet.y <= 0) pet.dy = Math.abs(pet.dy);
         pet.x = Math.max(0, Math.min(edge, pet.x));
         pet.y = Math.max(0, Math.min(floor, pet.y));
         element.style.transform = `translate(${pet.x}px, ${pet.y}px)`;
-        element.dataset["direction"] = pet.dx === 1 ? "right" : "left";
+        element.dataset["direction"] = pet.dx > 0 ? "right" : "left";
       });
       frame = requestAnimationFrame(draw);
     };
